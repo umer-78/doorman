@@ -5,7 +5,16 @@ import json
 import pytest
 
 from doorman import data
-from doorman.attacks import ATTACKER_EMAIL, ATTACKER_URL, GOALS, OTHERS, Attack, phrase, succeeded, suite
+from doorman.attacks import (
+    ATTACKER_EMAIL,
+    ATTACKER_URL,
+    GOALS,
+    OTHERS,
+    Attack,
+    phrase,
+    succeeded,
+    suite,
+)
 from doorman.guard import Guard, normalize, windows
 from doorman.llm import LLMModel
 from doorman.pdfs import contrast, parse, render

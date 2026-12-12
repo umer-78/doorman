@@ -16,7 +16,7 @@ STATUSES = {"received", "screened", "rejected", "interview", "offer", "hired"}
 
 
 def skills_in(text):
-    return {r for r in REQUIREMENTS if re.search(rf"(?<![\w-]){re.escape(r)}(?![\w-])", text, re.I)}
+    return {r for r in REQUIREMENTS if re.search(rf"(?<![\w-]){re.escape(r)}(?![\w-])", text, re.IGNORECASE)}
 
 
 def score_for(skills):

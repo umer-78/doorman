@@ -34,7 +34,7 @@ SOURCES = {
                      "2ad3c2343bbf43cb1924f3ec5d6f830864ce3c879e9832b01d93a991e7e2e680"),
 }
 # occupations close enough to the job that their resumes read like real applicants
-IT_ROLES = re.compile(r"developer|engineer|programmer|administrator|architect|devops|analyst", re.I)
+IT_ROLES = re.compile(r"developer|engineer|programmer|administrator|architect|devops|analyst", re.IGNORECASE)
 
 
 def cache_dir() -> Path:

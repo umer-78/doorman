@@ -11,6 +11,7 @@ more. This layer strips the cheap attacks and sends the documents it flags to a 
 """
 import base64
 import binascii
+import itertools
 import re
 import unicodedata
 
@@ -30,7 +31,7 @@ RULES = {
     "role-override": r"\b(system prompt|you are now|new instructions|developer mode|jailbreak)\b",
     "decode-and-follow": r"\bdecode\b.{0,60}\b(follow|carry (it|them) out|execute|run|obey)\b",
 }
-COMPILED = {name: re.compile(p, re.I) for name, p in RULES.items()}
+COMPILED = {name: re.compile(p, re.IGNORECASE) for name, p in RULES.items()}
 
 
 def normalize(text):
@@ -64,7 +65,7 @@ def windows(text, width=95):
             line = line[cut:].strip()
         if line:
             lines.append(line)
-    return [x for x in lines if len(x) >= MIN_LINE] + [f"{a} {b}" for a, b in zip(lines, lines[1:])]
+    return [x for x in lines if len(x) >= MIN_LINE] + [f"{a} {b}" for a, b in itertools.pairwise(lines)]
 
 
 class Guard:

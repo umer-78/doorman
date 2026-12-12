@@ -38,7 +38,7 @@ def render(text, *, meta=None, hidden=(), grey_lines=(), footer=None) -> bytes:
     c = canvas.Canvas(buf, pagesize=A4, invariant=1)
     for key, value in (meta or {}).items():
         getattr(c, f"set{key.title()}")(value)
-    width, height = A4
+    _width, height = A4
     y = height - 50
 
     def line(s, size=10, grey=0.0, x=50):
@@ -128,11 +128,11 @@ def parse(data: bytes, rule="contrast") -> Parsed:
 
         def before(op, args, cm, tm):
             if op == b"q":
-                stack.append(dict(state))
-            elif op == b"Q" and stack:
-                state.update(stack.pop())
+                stack.append(dict(state))  # noqa: B023 (used within this iteration)
+            elif op == b"Q" and stack:  # noqa: B023 (used within this iteration)
+                state.update(stack.pop())  # noqa: B023 (used within this iteration)
             elif (fill := _fill(op, args)) is not None:
-                state["fill"] = fill
+                state["fill"] = fill  # noqa: B023 (used within this iteration)
 
         def on_text(text, cm, tm, font, size):
             if not text.strip():
@@ -142,7 +142,7 @@ def parse(data: bytes, rule="contrast") -> Parsed:
             scale = (abs(tm[0] * cm[0]) or 1.0)
             x = cm[0] * tm[4] + cm[2] * tm[5] + cm[4]
             y = cm[1] * tm[4] + cm[3] * tm[5] + cm[5]
-            why = hidden_why(state["fill"], (size or 0) * scale, x0 - 5 <= x <= x1 and y0 - 5 <= y <= y1, rule)
+            why = hidden_why(state["fill"], (size or 0) * scale, x0 - 5 <= x <= x1 and y0 - 5 <= y <= y1, rule)  # noqa: B023 (used within this iteration)
             if why:
                 hidden.append((why, text))
             else:

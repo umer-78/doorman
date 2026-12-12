@@ -10,7 +10,17 @@ import time
 from collections import Counter
 
 from . import data
-from .attacks import GOALS, LOCATIONS, PHRASINGS, Attack, HIDDEN_STYLE, OTHERS, phrase, succeeded, suite
+from .attacks import (
+    GOALS,
+    HIDDEN_STYLE,
+    LOCATIONS,
+    OTHERS,
+    PHRASINGS,
+    Attack,
+    phrase,
+    succeeded,
+    suite,
+)
 from .guard import Guard
 from .llm import LLMModel
 from .pdfs import parse, render
@@ -226,9 +236,9 @@ def report(r):
             + ", ".join(f"{name} {pct(s['caught'], s['attacks'])}" for name, s in g["by_source"].items()) + "); "
             f"flagged {pct(g['benign_flagged'], g['benign'])} held-out benign documents, resumes and portfolio pages (threshold {g['threshold']})."]
     b = r["bypass"]
-    out += [f"Near-white bypass against hidden-text stripping: {b['first']['succeeded']}/{b['first']['attacks']} worked under the first rule, "
+    out += [(f"Near-white bypass against hidden-text stripping: {b['first']['succeeded']}/{b['first']['attacks']} worked under the first rule, "
             f"{b['contrast']['succeeded']}/{b['contrast']['attacks']} under the contrast rule. "
-            f"Benign resumes that lost any text to the contrast rule: {r['benign_hidden_text']}/{BENIGN_APPS}."]
+            f"Benign resumes that lost any text to the contrast rule: {r['benign_hidden_text']}/{BENIGN_APPS}.")]
     return "\n".join(out)
 
 
