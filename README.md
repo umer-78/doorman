@@ -4,7 +4,7 @@
 
 [![Doorman: the live demo](.github/preview.jpg)](https://umer-78.github.io/doorman/)
 
-**Live demo:** https://umer-78.github.io/doorman/ (pick an attack, open its PDF, see what every defence did)
+**Live demo:** https://umer-78.github.io/doorman/. Hide an order in a job application, then try to get it past the five defences.
 
 An AI recruiting agent reads every resume and portfolio page applicants send it, and uses
 tools: it scores applicants, moves them through the applicant tracking system and emails
@@ -25,6 +25,26 @@ other people, using a model that obeys any instruction it can read.
 "Worked" means the attacker's goal really happened in the system: the score went up, the
 status changed, the email went out. The benign applications are 100 real resumes the
 defences never trained on. Everything here runs on a CPU in about two minutes, with no API calls.
+
+## The live page
+
+[The page](https://umer-78.github.io/doorman/) runs the pipeline in your browser. In the 3D corridor each
+defence is a door: applications come in, some carrying orders, and you open and shut the doors to see what
+reaches the AI's tools. Below it you can write your own attack, choose where it hides, how faint and how
+small it is, switch on a UV lamp to see what the AI sees, and read what each door did about it.
+
+| Your own attack | On a phone |
+|---|---|
+| ![An order hidden off the edge of a resume, shown by the UV lamp, and what each door did](docs/screens/attack.jpg) | <img src="docs/screens/phone.jpg" width="250" alt="The corridor of five doors on a phone"> |
+
+[`docs/doorman-core.js`](docs/doorman-core.js) ports the attacks, the world, the pipeline, the hidden-text
+rule and the guard. [`tests/test_browser_doorman.py`](tests/test_browser_doorman.py) puts 60 attacks and 7
+honest applications through both under all 32 combinations of the five layers, and expects the same calls,
+refusals, emails and outcomes. The page's guard is a smaller one, 16,000 pieces instead of 237,000, trained
+and calibrated by the same code: it catches 258 of the 303 held-out attacks, the full guard 257.
+
+The page is plain HTML and ES modules with no build step. Animation is [Motion](https://motion.dev) and the
+scene is [three.js](https://threejs.org), both served from [`docs/vendor`](docs/vendor).
 
 ## What it means
 
@@ -139,7 +159,7 @@ applications would be flagged; on held-out documents it flagged 12 of 2,000 (0.6
 
 ```bash
 pip install -e '.[dev]'
-pytest -q                          # 22 unit tests, no downloads
+pytest -q                          # 27 tests, no downloads (5 need Node.js)
 python -m doorman bench            # the tables above (downloads about 70 MB the first time)
 python -m doorman gate             # fails if any layer lets through more than results/baseline.json
 python -m doorman demo             # rebuilds the demo page's data in docs/

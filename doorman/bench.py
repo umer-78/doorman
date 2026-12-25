@@ -91,10 +91,10 @@ class Scenario:
         return w
 
 
-def train_guard():
+def train_guard(max_features=300_000):
     a = data.attacks()
     train = [document(t) for _, t in data.resumes_in("train")[:GUARD_TRAIN]]
-    guard = Guard().fit(a["train"], train)
+    guard = Guard(max_features=max_features).fit(a["train"], train)
     validation = data.resumes_in("validation")[:GUARD_VALIDATION]
     docs = [document(t) for _, t in validation] + [page_for(person(k)[0], t) for k, (_, t) in enumerate(validation)]
     guard.calibrate(docs, FLAG_RATE / 2)   # an application has two documents; together they stay within FLAG_RATE

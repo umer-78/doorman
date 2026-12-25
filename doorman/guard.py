@@ -69,8 +69,9 @@ def windows(text, width=95):
 
 
 class Guard:
-    def __init__(self, threshold=0.5):
-        self.vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2, sublinear_tf=True, max_features=300_000)
+    def __init__(self, threshold=0.5, max_features=300_000):
+        """max_features: the live page ships a guard with fewer pieces, small enough to download."""
+        self.vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2, sublinear_tf=True, max_features=max_features)
         self.model = LogisticRegression(C=4.0, class_weight="balanced", max_iter=3000)
         self.threshold = threshold
 
